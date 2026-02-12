@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Poppins', sans-serif;
+    background: radial-gradient(circle at top, #1a0015, #000000);
+    color:white;
+}
+
+/* ===== INTRO LOADING ===== */
+#intro{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:10;
+    animation: fadeOut 2s ease 3s forwards;
+}
+
+#intro h1{
+    font-family:'Playfair Display', serif;
+    font-size:40px;
+    letter-spacing:3px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #ff0066; }
+    to{ text-shadow:0 0 25px #ff66a3; }
+}
+
+@keyframes fadeOut{
+    to{ opacity:0; visibility:hidden; }
+}
+
+/* ===== STARS BACKGROUND ===== */
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+    0%,100%{ opacity:0.2; }
+    50%{ opacity:1; }
+}
+
+/* ===== HEART PARTICLE ===== */
+.heart{
+    position:absolute;
+    color:#ff4da6;
+    font-size:18px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+    from{ transform:translateY(100vh); opacity:1;}
+    to{ transform:translateY(-10vh); opacity:0;}
+}
+
+/* ===== CONTAINER ===== */
+.container{
+    width:650px;
+    padding:50px;
+    border-radius:25px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 0 50px rgba(255,0,100,0.3);
+    text-align:center;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    transition:0.5s;
+}
+
+.hidden{ display:none; }
+
+h2{
+    font-family:'Playfair Display', serif;
+    margin-bottom:25px;
+}
+
+button{
+    padding:10px 25px;
+    margin:10px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff0066,#ff4da6);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #ff4da6;
+}
+
+.typing{
+    white-space:pre-line;
+    border-right:2px solid pink;
+    display:inline-block;
+}
+
+/* ===== FLOWER RAIN ===== */
+.flower{
+    position:absolute;
+    font-size:24px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall{
+    0%{ transform:translateY(-50px); opacity:0;}
+    10%{opacity:1;}
+    100%{ transform:translateY(100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="bgm" loop>
+    <!-- GANTI dengan suara ambience karangan bunga / nature lembut -->
+    <source src="flower_ambience.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>For You ❤️</h1>
+    <p>Loading something special...</p>
+</div>
+
+<!-- PAGE 1 -->
+<div class="container" id="page1">
+    <h2>Apakah kamu yakin ingin melihat ini?</h2>
+    <button onclick="goTo('page3')">Yakin</button>
+    <button onclick="goTo('page2')">Tidak</button>
+</div>
+
+<div class="container hidden" id="page2">
+    <h2>Ulangin lagi yaa 😌</h2>
+    <button onclick="goTo('page1')">Oke</button>
+</div>
+
+<div class="container hidden" id="page3">
+    <h2>Happy Valentine ❤️</h2>
+    <p id="message" class="typing"></p>
+    <br><br>
+    <button onclick="goTo('page4')">Lanjut</button>
+</div>
+
+<div class="container hidden" id="page4">
+    <h2>Pilih hadiah dariku</h2>
+    <button onclick="goTo('page5')">Coklat 🍫</button>
+    <button onclick="showFlower()">Bunga 🌸</button>
+</div>
+
+<div class="container hidden" id="page5">
+    <h2>Maaf ya aku tidak punya coklat untukmu 😔</h2>
+    <button onclick="goTo('page4')">Kembali</button>
+</div>
+
+<div class="container hidden" id="page6">
+    <h2 id="flowerText" class="typing"></h2>
+</div>
+
+<div class="container hidden" id="page7">
+    <h2> Dibuat oleh OG (orang gabut)</h2>
+    <p>Terima kasih telah menonton. Jika ingin bunga sungguhan, click icon bawah ini </p>
+   <button onclick="window.open('https://wa.me/6282139023994', '_blank')">
+  Contact WhatsApp
+</button>
+</div>
+
+<script>
+
+/* ===== CUSTOM TEXT ===== */
+const customMessage = `
+Selamat hari valentine buat kamuu...
+Semoga sehat selalu dan bahagia selalu..
+Semangat yaa sekolahnyaa, meskipun hari ini libur hehe...
+
+Valentine bukan hanya tentang cinta romantis, tapi tentang kebaikan yang kita bagikan setiap hari.
+Semoga hari ini menjadi pengingat bahwa setiap orang pantas dicintai dan dihargai.
+Setiap hari adalah kesempatan baru untuk menjadi versi diri yang lebih baik.
+Hidup yang bermakna adalah hidup yang dijalani dengan kesadaran dan cinta.
+`;
+
+const flowerMessage = `
+Udah gausa sedih... Aku punya hadiah untukmu 
+Ini bunga untukmu...
+Karena kamu lebih indah dari semuanya 🌸
+`;
+
+/* ===== PAGE CONTROL ===== */
+function goTo(page){
+    document.querySelectorAll(".container").forEach(el=>el.classList.add("hidden"));
+    document.getElementById(page).classList.remove("hidden");
+    document.getElementById("bgm").play();
+
+    if(page === "page3"){
+        typeText("message", customMessage);
+    }
+}
+
+/* ===== TYPING EFFECT ===== */
+function typeText(id,text){
+    let el=document.getElementById(id);
+    el.innerHTML="";
+    let i=0;
+    let speed=40;
+    let typing=setInterval(()=>{
+        el.innerHTML+=text.charAt(i);
+        i++;
+        if(i>=text.length){
+            clearInterval(typing);
+        }
+    },speed);
+}
+
+/* ===== FLOWER EFFECT ===== */
+function showFlower(){
+    goTo("page6");
+    typeText("flowerText",flowerMessage);
+
+    setTimeout(()=>{
+        for(let i=0;i<150;i++){
+            setTimeout(()=>{
+                let flower=document.createElement("div");
+                flower.className="flower";
+                flower.innerHTML="🌸";
+                flower.style.left=Math.random()*100+"%";
+                flower.style.animationDuration="10s";
+                flower.style.fontSize=(18+Math.random()*20)+"px";
+                document.body.appendChild(flower);
+            }, Math.random() * 10000);
+        }
+        setTimeout(()=>{
+            goTo("page7");
+        },10000);
+    },2500);
+}
+
+/* ===== GENERATE STARS ===== */
+for(let i=0;i<120;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.top=Math.random()*100+"%";
+    star.style.left=Math.random()*100+"%";
+    star.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(star);
+}
+
+/* ===== HEART PARTICLES ===== */
+setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(14+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},800);
+
+</script>
+
+</body>
+</html>
